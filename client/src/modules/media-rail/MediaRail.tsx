@@ -199,7 +199,7 @@ export function MediaRail() {
       <PanelSection title="Jump cut">
         <div className="space-y-2.5">
           <SliderRow label="Silence under" value={state.silenceConfig.thresholdDb} min={-70} max={-15} step={1} suffix="dB" onChange={(v) => setSilenceConfig({ thresholdDb: v })} />
-          <SliderRow label="Min silence" value={state.silenceConfig.minSilenceMs} min={100} max={1500} step={50} suffix="ms" onChange={(v) => setSilenceConfig({ minSilenceMs: v })} />
+          <SliderRow label="Min silence" value={state.silenceConfig.minSilenceMs} min={0} max={1500} step={50} suffix="ms" onChange={(v) => setSilenceConfig({ minSilenceMs: v })} />
           <SliderRow label="Padding" value={state.silenceConfig.paddingMs} min={0} max={400} step={10} suffix="ms" onChange={(v) => setSilenceConfig({ paddingMs: v })} />
 
           {/* Status banner */}

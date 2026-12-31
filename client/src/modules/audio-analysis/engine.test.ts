@@ -64,6 +64,13 @@ describe('detectRawSilenceRegions', () => {
     expect(detectRawSilenceRegions(env, DEFAULT_SILENCE_CONFIG)).toEqual([])
   })
 
+  it('detects a silence hop when minSilenceMs is zero', () => {
+    const track = concat(tone(1000, 0.31), tone(10, 0.001), tone(1000, 0.31))
+    const env = dbEnvelope(track, 1000)
+    const config = { ...DEFAULT_SILENCE_CONFIG, minSilenceMs: 0 }
+    expect(detectRawSilenceRegions(env, config)).toEqual([{ startMs: 1000, endMs: 1010 }])
+  })
+
   it('matches regions at exact threshold level', () => {
     const track = concat(tone(1000, 0.31), tone(500, 0.018), tone(1000, 0.31))
     const env = dbEnvelope(track, 1000)

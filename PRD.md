@@ -57,7 +57,7 @@
 
 * **Parameter Sliders (UI Controls):**
 * **Silence Threshold (`dB`):** Adjustable gain threshold (Default: `-35dB`).
-* **Min Silence Duration (`ms`):** Minimum silence length to trigger a cut (Default: `300ms`).
+* **Min Silence Duration (`ms`):** Minimum silence length to trigger a cut (Default: `300ms`, adjustable from `0ms`).
 * **Safety Padding (`ms`):** Padding before and after speech to prevent clipping word edges (Default: `120ms`).
 
 
